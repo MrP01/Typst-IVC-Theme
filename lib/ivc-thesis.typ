@@ -322,7 +322,8 @@
   set text(size: 11pt, font: "New Computer Modern")
   // 1.26em is the baseline distance at line-spacing 1 (0.6em leading + the cap height of the font)
   let leading = 0.6em + (o.line-spacing - 1) * 1.26em
-  set par(justify: true, leading: leading, spacing: leading, first-line-indent: 1.2em)
+  set par(justify: true, leading: leading, spacing: leading + 0.75em, first-line-indent: 1.2em) // 0.75em: \parskip of prettytex
+  show bibliography: set par(spacing: leading + 0.12cm) // \bibitemsep of prettytex
   set list(marker: text(fill: ivc-color)[•])
   // links: URLs, citations, references to figures, sections, ...
   let link-style(it) = {
