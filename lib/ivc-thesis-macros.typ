@@ -38,6 +38,14 @@
   v(2em)
 }
 
+// "Part I. Title" on its own page, between chapters: an unnumbered chapter heading, so contents, bookmarks and page
+// breaks just work and the chapter numbers continue; the label tells it apart from chapters
+#let _part = counter("ivc-thesis-part")
+#let thesis-part(title) = {
+  _part.step()
+  context [#heading(numbering: none)[Part #numbering("I", .._part.get()). #title] <ivc-thesis-part>]
+}
+
 // main table of contents: chapters large and bold with space above, sections bold
 #let thesis-outline(..args) = {
   show outline.entry.where(level: 1): set block(above: 1.6em)

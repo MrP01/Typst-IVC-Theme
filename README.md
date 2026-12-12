@@ -109,6 +109,7 @@ Functions:
 | `render-affidavit()` | affidavit |
 | `acknowledgements[..]`, `abstract[..]`, `kurzfassung(keywords: (..))[..]` | these sections, the abstract with the `keywords` of the template |
 | `thesis-outline()` | contents |
+| `thesis-part[Title]` | "Part I. Title" on its own page, between chapters |
 | `list-of-figures()`, `list-of-tables()`, `list-of-listings()` | lists of figures, tables and listings |
 | `render-acronyms(..)` | the acronyms used in the text; takes the options of glossarium's `print-glossary` |
 | `render-references(path("a.bib"), ..)` | bibliography, IEEE style by default; takes the options of `bibliography` |
