@@ -227,6 +227,7 @@
   }
   counter(math.equation).update(0)
   block(width: 100%, below: 2.4em, sticky: true, {
+    set par(leading: 0.5em) // long titles, independent of line-spacing
     top(if it.numbering != none { numbering(it.numbering, ..counter(heading).get()) })
     text(size: 1.9em, weight: "bold", it.body)
   })
@@ -252,6 +253,7 @@
     let prev = query(heading.where(level: 1).before(here()))
     if o.blank-pages and prev.len() > 0 and prev.last().numbering != none { _break(o.print-mode, blank: true) }
     show heading: it => {
+      set par(leading: 0.5em)
       block(below: 2.5em, text(size: 7em, weight: "bold", fill: ivc-color, num))
       block(text(size: 1.9em, weight: "bold", title))
     }
