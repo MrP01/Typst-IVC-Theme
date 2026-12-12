@@ -69,8 +69,8 @@ Each template builds on the previous one and only adds or changes what it needs:
 | Template          | Adds                                                                                     |
 | ----------------- | ---------------------------------------------------------------------------------------- |
 | `report`          | seminar report: title block with abstract, numbered sections, IVC headings, captions and page footer |
-| `bachelor-thesis` | title page, affidavit, abstract (+ `kurzfassung`, `keywords-de`), `acknowledgements`, contents, chapters on new pages, figures numbered per chapter |
-| `master-thesis`   | lists of figures and tables (`list-of-figures`, `list-of-tables`, `list-of-listings`), placed where `#thesis-lists()` is called (e.g. before the acronyms), else at the end |
+| `bachelor-thesis` | title page, abstract (+ `kurzfassung`, `keywords-de`), `acknowledgements`, contents, chapters on new pages, figures numbered per chapter |
+| `master-thesis`   | `affidavit` (off for bachelor, set `affidavit: true` to add it), lists of figures and tables (`list-of-figures`, `list-of-tables`, `list-of-listings`), placed where `#thesis-lists()` is called (e.g. before the acronyms), else at the end |
 | `phd-thesis`      | large chapter numbers at the top right, `assessors` on the title page                    |
 
 Common options: `title`, `subtitle`, `author` (a name string, `(name: "..", name-with-title: [..])` to show academic titles on the title page, or an array of these), `supervisors`, `institute`, `date`,

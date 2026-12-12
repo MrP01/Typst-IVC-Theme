@@ -2,8 +2,8 @@
 // (https://typst.app/universe/package/definitely-not-isec-thesis, MIT, Ernesto Martínez García).
 //
 //   report           seminar report: title block, numbered sections
-//   bachelor-thesis  + title page, affidavit, abstract (+ Kurzfassung), contents, chapters
-//   master-thesis    + lists of figures and tables
+//   bachelor-thesis  + title page, abstract (+ Kurzfassung), contents, chapters
+//   master-thesis    + affidavit, lists of figures and tables
 //   phd-thesis       + large chapter numbers
 //
 // Each template only states what it adds or changes and passes everything else on,
@@ -109,7 +109,7 @@
 // affidavit, acknowledgements, abstract, Kurzfassung, contents
 #let thesis-front-matter(o) = {
   set heading(numbering: none, outlined: false)
-  if o.at("affidavit", default: true) { affidavit-page(o) }
+  if o.at("affidavit", default: false) { affidavit-page(o) }
   let ack = o.at("acknowledgements", default: none)
   if ack != none { heading[Acknowledgements] + ack }
   let kurz = o.at("kurzfassung", default: none)
@@ -217,13 +217,13 @@
         block(width: 100%, stroke: (bottom: 0.5pt), inset: (bottom: 0.4em), running)
       }
     },
-    footer: context align(right, box(fill: ivc-color, inset: (x: 0.5em, y: 0.35em), text(
-      size: 0.85em,
-      fill: white,
-      counter(page).display(),
-    ))),
+    // "3 / 42" on arabic pages; the front matter (roman) shows only its own number
+    footer: context align(right, text(size: 0.85em, {
+      text(fill: ivc-color, weight: "bold", counter(page).display())
+      if here().page-numbering() == "1" { text(fill: luma(120), " / " + str(counter(page).final().first())) }
+    })),
   )
-  set text(size: 11pt)
+  set text(size: 11pt, font: "New Computer Modern")
   // 1.26em is the baseline distance at line-spacing 1 (0.6em leading + the cap height of the font)
   let leading = 0.6em + (o.line-spacing - 1) * 1.26em
   set par(justify: true, leading: leading, spacing: leading, first-line-indent: 1.2em)
@@ -272,7 +272,7 @@
 }
 
 // Info on top of report: degree, programme, curriculum, acknowledgements, kurzfassung, keywords-de,
-// affidavit (true), title-bar (true), list-of-figures/-tables/-listings (false, see thesis-lists).
+// affidavit (false; true from master-thesis on), title-bar (true), list-of-figures/-tables/-listings (false, see thesis-lists).
 #let bachelor-thesis(..args) = report(
   kind: [Bachelor's Thesis],
   degree: [Bachelor of Science (BSc)],
@@ -287,6 +287,7 @@
   kind: [Master's Thesis],
   degree: [Diplom-Ingenieur (Dipl.-Ing.)],
   programme: [Master's degree programme],
+  affidavit: true,
   list-of-figures: true,
   list-of-tables: true,
   ..args,
