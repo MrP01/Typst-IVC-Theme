@@ -292,8 +292,8 @@
     paper: "a4",
     // margins and positions of the header and footer as in prettytex (base.sty, thesis.sty), which has
     // 1.25cm at the top and bottom, but including the header and footer
-    margin: (top: 2.85cm, bottom: 2.3cm) + if o.print-mode { (inside: 2.5cm, outside: 1.5cm) } else { (x: 2cm) },
-    header-ascent: 1.07cm,
+    margin: (top: 2.5cm, bottom: 2.3cm) + if o.print-mode { (inside: 2.5cm, outside: 1.5cm) } else { (x: 2cm) },
+    header-ascent: 0.72cm, // line to body text, less than in prettytex
     footer-descent: 0.9cm,
     numbering: if o.chapters { "i" } else { "1" }, // see main-matter
     header: context {
