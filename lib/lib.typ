@@ -5,7 +5,7 @@
 #import "ivc-thesis.typ": (
   abstract, acknowledgements, bachelor-thesis, blank-page, figure-number, kurzfassung, list-of-figures, list-of-listings,
   list-of-tables, main-matter, master-thesis, phd-thesis, render-acronyms, render-affidavit, render-references,
-  render-title-block, render-title-page, report, thesis-appendix,
+  render-title-block, render-title-page, report, thesis-appendix, thesis-part,
 )
 #import "@preview/glossarium:0.5.10": gls, gls-long, gls-short, glspl // for the acronyms of reports and theses
 #import "ivc-thesis-theorems.typ": (

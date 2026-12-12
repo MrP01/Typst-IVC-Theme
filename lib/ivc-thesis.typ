@@ -241,6 +241,24 @@
   },
 )
 
+// a page with only the roman number and the title of a part, centred, between chapters. An unnumbered chapter heading
+// ("Part I. Title" in contents and bookmarks), so the chapter numbers continue; the label tells it apart from chapters
+#let _part = counter("ivc-thesis-part")
+#let thesis-part(title) = {
+  _part.step()
+  context {
+    let o = _info.get()
+    let num = numbering("I", .._part.get())
+    let prev = query(heading.where(level: 1).before(here()))
+    if o.blank-pages and prev.len() > 0 and prev.last().numbering != none { _break(o.print-mode, blank: true) }
+    show heading: it => {
+      block(below: 2.5em, text(size: 7em, weight: "bold", fill: ivc-color, num))
+      block(text(size: 1.9em, weight: "bold", title))
+    }
+    _single-page(o.print-mode, align(center + horizon)[#heading(numbering: none)[Part #num. #title] <ivc-thesis-part>])
+  }
+}
+
 // large chapter number at the top right, above a rule
 #let phd-chapter-heading(it) = _chapter(it, num => {
   block(
