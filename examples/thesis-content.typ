@@ -1,6 +1,6 @@
 // Demo body shared by the report and thesis examples: level-1 headings are sections in the report,
 // chapters in the theses.
-#import "/lib/lib.typ": flex-caption, thesis-appendix, thesis-lists
+#import "/lib/lib.typ": flex-caption
 #import "macros.typ": placeholder
 
 = Introduction <sec:intro>
@@ -54,11 +54,3 @@ def bandpower(x, axis=-1):
 
 = Conclusion
 #lorem(80)
-
-#thesis-lists() // lists of figures/tables (master and PhD), before acronyms and bibliography
-#bibliography("sources.bib")
-
-#show: thesis-appendix
-= Additional Material
-#lorem(40)
-#figure(placeholder[Appendix figure], caption: [A figure in the appendix.])

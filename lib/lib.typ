@@ -2,7 +2,12 @@
 #import "ivc-presentation.typ": *
 #import "ivc-open-projects.typ": title-slide-open-projects, project-type
 #import "ivc-poster.typ": placard, card
-#import "ivc-thesis.typ": report, bachelor-thesis, master-thesis, phd-thesis, thesis-appendix, thesis-lists, figure-number
+#import "ivc-thesis.typ": (
+  abstract, acknowledgements, bachelor-thesis, blank-page, figure-number, kurzfassung, list-of-figures, list-of-listings,
+  list-of-tables, main-matter, master-thesis, phd-thesis, render-acronyms, render-affidavit, render-references,
+  render-title-block, render-title-page, report, thesis-appendix,
+)
+#import "@preview/glossarium:0.5.10": gls, glspl // for the acronyms of reports and theses
 #import "ivc-thesis-macros.typ": *
 
 // submodules: #import "@preview/ivc-theme:0.1.0": poster, presentation, open-projects, thesis

@@ -44,43 +44,76 @@ Poster:
 Reports and theses (extending [definitely-not-isec-thesis](https://typst.app/universe/package/definitely-not-isec-thesis)):
 
 ```typ
-#import "@preview/ivc-theme:0.1.0": phd-thesis, thesis-appendix
+#import "@preview/ivc-theme:0.1.0": *
+#import "acronyms.typ": acronyms // ((key: "eeg", short: "EEG", long: "Electroencephalography"), ..)
 
+// layout, and the info used in several places
 #show: phd-thesis.with(
   title: [My Thesis],
-  author: (name: "Jane Doe", name-with-title: [Dipl.-Ing. Jane Doe, BSc]), // or just "Jane Doe"
-  curriculum: [Computer Science],
-  supervisors: ([Supervisor],),
-  date: datetime.today(),
-  abstract: [...],
+  author: "Jane Doe",
   keywords: ("A", "B"),
+  acronyms: acronyms,
 )
 
+// the document, in the order you want it
+#render-title-page(
+  author: [Dipl.-Ing. Jane Doe, BSc],
+  curriculum: [Computer Science],
+  supervisors: ([Supervisor],),
+)
+#render-affidavit()
+#acknowledgements[...]
+#abstract[...]
+#thesis-outline()
+
+#show: main-matter // page numbers 1, 2, ... and numbered chapters from here on
 = Introduction
-...
-#bibliography("sources.bib")
+We record #gls("eeg") ...
+
+#list-of-figures()
+#list-of-tables()
+#render-acronyms()
+#render-references(path("sources.bib"))
 
 #show: thesis-appendix
 = Additional Material
 ```
 
-Each template builds on the previous one and only adds or changes what it needs:
+Nothing is rendered unless you call it, so **remember `#render-affidavit()`** in master's and doctoral theses.
 
-| Template          | Adds                                                                                     |
-| ----------------- | ---------------------------------------------------------------------------------------- |
-| `report`          | seminar report: title block with abstract, numbered sections, IVC headings, captions and page footer |
-| `bachelor-thesis` | title page, abstract (+ `kurzfassung`, `keywords-de`), `acknowledgements`, contents, chapters on new pages, figures numbered per chapter |
-| `master-thesis`   | `affidavit` (off for bachelor, set `affidavit: true` to add it), lists of figures and tables (`list-of-figures`, `list-of-tables`, `list-of-listings`), placed where `#thesis-lists()` is called (e.g. before the acronyms), else at the end |
-| `phd-thesis`      | large chapter numbers at the top right, `assessors` on the title page                    |
+| Template          | For                                                                                     |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `report`          | seminar reports: `#render-title-block(..)`, numbered sections, no front matter (and no `main-matter`) |
+| `bachelor-thesis` | roman page numbers until `#show: main-matter`, chapters on new pages, figures numbered per chapter |
+| `master-thesis`   | the same with the title page wording of a master's thesis                               |
+| `phd-thesis`      | large chapter numbers at the top right                                                  |
 
-Common options: `title`, `subtitle`, `author` (a name string, `(name: "..", name-with-title: [..])` to show academic titles on the title page, or an array of these), `supervisors`, `institute`, `date`,
-`abstract`, `keywords` (strings), `curriculum`, `title-bar` (purple bar on the title page, default `true`); `kind`, `degree` and `programme` override the title page wording (`programme: none` shows the curriculum without prefix, the default for `phd-thesis`).
-Options of a later template also work on an earlier one (e.g. `acknowledgements` in a report is ignored, in a
-bachelor's thesis it adds the page).
+Template options:
+
+- `title`, `author` (a name or an array of names), `keywords` (strings): PDF metadata, title page, running header, abstract
+- `kind`, `degree`, `programme`: wording of the title page and affidavit, preset by each template
+- `acronyms`: [glossarium](https://typst.app/universe/package/glossarium) entries, used with `#gls("key")` / `#glspl("key")`
+- `line-spacing`: factor, like `\linespread`
+- `blank-pages: true`: an empty page after every chapter (`#blank-page` adds one anywhere else)
+- `print-mode: true`: for two-sided printing. Mirrored margins, headers and page numbers on the outer edge, everything
+  starts on a right-hand page (so `blank-pages` and `#blank-page` add nothing), no purple bar on the title page
+
+Functions:
+
+| Function | Renders |
+| -------- | ------- |
+| `render-title-page(..)` | title page; `author` (with academic titles), `subtitle`, `supervisors`, `assessors`, `institute`, `date`, `curriculum`, `degree`, `programme`, `title-bar` |
+| `render-title-block(..)` | title of a report; `author`, `subtitle`, `supervisors`, `institute`, `date` |
+| `render-affidavit()` | affidavit |
+| `acknowledgements[..]`, `abstract[..]`, `kurzfassung(keywords: (..))[..]` | these sections, the abstract with the `keywords` of the template |
+| `thesis-outline()` | contents |
+| `list-of-figures()`, `list-of-tables()`, `list-of-listings()` | lists of figures, tables and listings |
+| `render-acronyms(..)` | the acronyms used in the text; takes the options of glossarium's `print-glossary` |
+| `render-references(path("a.bib"), ..)` | bibliography, IEEE style by default; takes the options of `bibliography` |
 
 Helpers (also usable without the templates): `chapter-outline()` (contents of the current chapter),
 `this-chapter-is-based-on(<key>, ..)`, `flex-caption[short][long]` (short caption in the lists of figures),
-`thesis-outline()`, `small-heading[..]`, and `figure-number` for packages with their own figure numbering,
+`small-heading[..]`, and `figure-number` for packages with their own figure numbering,
 e.g. `subpar.grid.with(numbering: figure-number, numbering-sub-ref: figure-number)`.
 
 Each part is also available as a submodule:
