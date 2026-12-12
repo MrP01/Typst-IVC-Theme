@@ -97,7 +97,8 @@ Template options:
 - `link-color` (default `true`), `link-underline` (default `false`): URLs, citations and references in the IVC purple and/or underlined; contents and acronyms stay plain
 - `blank-pages: true`: an empty page after every chapter (`#blank-page` adds one anywhere else)
 - `print-mode: true`: for two-sided printing. Mirrored margins, headers and page numbers on the outer edge, everything
-  starts on a right-hand page (so `blank-pages` and `#blank-page` add nothing), no purple bar on the title page
+  starts on a right-hand page (so `blank-pages` and `#blank-page` add nothing), no purple bar on the title page.
+  Also without editing the document: `typst compile --input print-mode=true main.typ print.pdf` (wins over the option)
 
 Functions:
 

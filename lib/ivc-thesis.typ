@@ -42,7 +42,8 @@
 #let _plural(label, names) = label + if names.len() > 1 { "s" }
 #let _logos(height) = grid(
   columns: (1fr, 1fr),
-  align(left, image("assets/ivc-logo.pdf", height: height)), align(right, image("assets/tugraz-logo.pdf", height: height)),
+  align(left, image("assets/ivc-logo.pdf", height: height)),
+  align(right, image("assets/tugraz-logo.pdf", height: height)),
 )
 
 // ---------------------------------------------------------------------------
@@ -53,15 +54,14 @@
 // Only pagebreaks here: page()[] in the show rule of a heading would leave the heading's location on the empty page
 #let _break(print-mode, blank: false) = {
   [#metadata(none)<ivc-thesis-break-from>]
-  if blank and not print-mode { pagebreak() + pagebreak() } // a weak one would collapse
-  else { pagebreak(weak: true, to: if print-mode { "odd" }) }
+  if blank and not print-mode { pagebreak() + pagebreak() }// a weak one would collapse else { pagebreak(weak: true, to: if print-mode { "odd" }) }
   [#metadata(none)<ivc-thesis-break-to>]
 }
 #let _skipped-page() = {
   let p = here().page()
   query(<ivc-thesis-break-from>)
-    .zip(query(<ivc-thesis-break-to>))
-    .any(((from, to)) => from.location().page() < p and p < to.location().page())
+  .zip(query(<ivc-thesis-break-to>))
+  .any(((from, to)) => from.location().page() < p and p < to.location().page())
 }
 
 #let _empty-page = page(header: none, footer: none)[]
@@ -96,8 +96,8 @@
     text(size: 1.1em, _as-array(if author == auto { o.author } else { author }).join(", "))
     set text(size: 0.9em, fill: luma(60))
     let sup = _as-array(supervisors)
-    if sup.len() > 0 [ \ #_plural("Supervisor", sup): #sup.join(", ")]
-    [ \ #institute, Graz University of Technology \ #_date(date)]
+    if sup.len() > 0 [ \ #_plural("Supervisor", sup): #sup.join(", ") ]
+    [ \ #institute, Graz University of Technology \ #_date(date) ]
   })
   line(length: 100%, stroke: 0.5pt)
 }
@@ -131,8 +131,8 @@
       if subtitle != none { block(text(size: 14pt, subtitle)) }
       v(1fr)
       text(size: 12pt, weight: "bold", tracking: 0.08em, upper(o.kind))
-      [ \ to achieve the university degree of \ #if degree == auto { o.degree } else { degree }]
-      if curriculum != none [ \ #if programme != none [#programme: ]#curriculum]
+      [ \ to achieve the university degree of \ #if degree == auto { o.degree } else { degree } ]
+      if curriculum != none [ \ #if programme != none [#programme: ]#curriculum ]
       v(1cm)
       [#text(size: 10pt)[submitted to] \ *Graz University of Technology*]
       v(1cm)
@@ -215,7 +215,9 @@
 // chapter start (called from a show rule, on a new page): figure/equation numbers restart,
 // `top` draws what goes above the title and gets the chapter number (none if unnumbered)
 #let _chapter(it, top) = {
-  for kind in query(figure).map(f => f.kind).dedup() { counter(figure.where(kind: kind)).update(0) }
+  for kind in query(figure).map(f => f.kind).dedup() {
+    counter(figure.where(kind: kind)).update(0)
+  }
   counter(math.equation).update(0)
   block(width: 100%, below: 2.4em, sticky: true, {
     top(if it.numbering != none { numbering(it.numbering, ..counter(heading).get()) })
@@ -224,14 +226,21 @@
 }
 
 // "Chapter 3" above the title
-#let chapter-heading(it) = _chapter(it, num => {
-  v(0.8cm)
-  if num != none { block(below: 0.8em, text(size: 1.2em, weight: "bold", fill: ivc-color)[#it.supplement #num]) }
-})
+#let chapter-heading(it) = _chapter(
+  it,
+  num => {
+    v(0.8cm)
+    if num != none { block(below: 0.8em, text(size: 1.2em, weight: "bold", fill: ivc-color)[#it.supplement #num]) }
+  },
+)
 
 // large chapter number at the top right, above a rule
 #let phd-chapter-heading(it) = _chapter(it, num => {
-  block(width: 100%, height: if num != none { 5em } else { 2em }, align(right + bottom, text(size: 7em, weight: "bold", fill: ivc-color, num)))
+  block(
+    width: 100%,
+    height: if num != none { 5em } else { 2em },
+    align(right + bottom, text(size: 7em, weight: "bold", fill: ivc-color, num)),
+  )
   line(length: 100%, stroke: 1pt)
   v(0.4em)
 })
@@ -260,9 +269,14 @@
 // Hooks for derived templates: chapters, chapter-heading(it).
 #let report(..args) = {
   let o = _defaults + (chapter-heading: chapter-heading) + args.named()
+  // typst compile --input print-mode=true, wins over the option in the document
+  if "print-mode" in sys.inputs { o.print-mode = sys.inputs.print-mode == "true" }
   // options of the render functions or typos would otherwise be ignored silently
   let unknown = o.keys().filter(k => k not in _defaults)
-  assert(unknown.len() == 0, message: "unknown template options: " + unknown.join(", ") + " (see #render-title-page, #abstract, ...)")
+  assert(
+    unknown.len() == 0,
+    message: "unknown template options: " + unknown.join(", ") + " (see #render-title-page, #abstract, ...)",
+  )
 
   set document(title: o.title, author: o.author, keywords: o.keywords)
   // alignment of headers and footers: the outer edge in print mode
@@ -277,7 +291,7 @@
         set text(fill: luma(90), hyphenate: false)
         set par(justify: false, leading: 0.5em) // long titles take two lines
         // chapter on the left, author on the right; mirrored on the right-hand pages of print mode
-        let dot = box(baseline: -0.085em, circle(radius: 0.13em, fill: ivc-color)) // centred on the lowercase letters
+        let dot = box(baseline: -0.085em, circle(radius: 0.15em, fill: ivc-color)) // centred on the lowercase letters
         let author = _as-array(o.author).join(", ")
         block(width: 100%, stroke: (bottom: 0.5pt), inset: (bottom: 0.4em), if edge(left) == left {
           grid(columns: (1fr, auto), gutter: 1.5em, align: bottom, running, [#author #dot])
