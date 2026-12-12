@@ -215,7 +215,7 @@
 #let _chapter(it, top) = {
   for kind in query(figure).map(f => f.kind).dedup() { counter(figure.where(kind: kind)).update(0) }
   counter(math.equation).update(0)
-  block(width: 100%, below: 2em, sticky: true, {
+  block(width: 100%, below: 2.4em, sticky: true, {
     top(if it.numbering != none { numbering(it.numbering, ..counter(heading).get()) })
     text(size: 1.9em, weight: "bold", it.body)
   })
@@ -304,7 +304,7 @@
   show heading: it => {
     let size = (1.4em, 1.2em, 1.1em).at(calc.max(0, it.level - 1 - int(o.chapters)), default: 1em)
     let num = if it.numbering != none { text(fill: ivc-color, counter(heading).display(it.numbering)) + h(0.6em) }
-    block(above: 1.6em, below: 0.9em, sticky: true, text(size: size, weight: "bold", num + it.body))
+    block(above: 1.9em, below: 1.15em, sticky: true, text(size: size, weight: "bold", num + it.body))
   }
   show heading.where(level: 1): set heading(supplement: if o.chapters [Chapter] else { auto })
   show heading.where(level: 1): it => if o.chapters {
@@ -317,6 +317,7 @@
   set figure(numbering: figure-number)
   show figure.where(placement: none): set block(spacing: 1.6em)
   set math.equation(numbering: n => [(#figure-number(n))])
+  show math.equation.where(block: true): set block(spacing: leading + 0.35em)
   show figure.caption: it => align(center, box(align(left, if it.numbering == none { it.body } else [
     #text(weight: "bold", fill: ivc-color)[#it.supplement~#it.counter.display(it.numbering)#it.separator]#it.body
   ])))
