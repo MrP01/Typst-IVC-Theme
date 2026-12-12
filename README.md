@@ -157,7 +157,7 @@ converge. Use a fixed `scale(96%, reflow: true, ..)` there.
 ### Definitions and theorems
 
 In reports and theses, `#definition`, `#theorem`, `#proposition`, `#lemma`, `#corollary`, `#axiom`, `#remark` and
-`#example` draw a box in the style of [prettytex](https://github.com/MrP01/prettytex)'s tcolorbox theorems
+`#example` draw a box in the style of [prettytex](https://github.com/MrP01/prettytex)'s sharp tcolorbox theorems
 (using [showybox](https://typst.app/universe/package/showybox)), `#proof` is plain text with a box at the end:
 
 ```typ
