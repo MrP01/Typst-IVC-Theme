@@ -229,7 +229,7 @@
   block(width: 100%, below: 2.4em, sticky: true, {
     set par(leading: 0.5em) // long titles, independent of line-spacing
     top(if it.numbering != none { numbering(it.numbering, ..counter(heading).get()) })
-    text(size: 1.9em, weight: "bold", it.body)
+    text(size: 1.7em, weight: "bold", it.body)
   })
 }
 
@@ -265,8 +265,8 @@
 #let phd-chapter-heading(it) = _chapter(it, num => {
   block(
     width: 100%,
-    height: if num != none { 5em } else { 2em },
-    align(right + bottom, text(size: 7em, weight: "bold", fill: ivc-color, num)),
+    height: if num != none { 4em } else { 2em },
+    align(right + bottom, text(size: 5em, weight: "bold", fill: ivc-color, num)),
   )
   line(length: 100%, stroke: 1pt)
   v(0.4em)
