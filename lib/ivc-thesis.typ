@@ -277,7 +277,7 @@
         set text(fill: luma(90), hyphenate: false)
         set par(justify: false, leading: 0.5em) // long titles take two lines
         // chapter on the left, author on the right; mirrored on the right-hand pages of print mode
-        let dot = box(baseline: -0.14em, circle(radius: 0.2em, fill: ivc-color))
+        let dot = box(baseline: -0.085em, circle(radius: 0.13em, fill: ivc-color)) // centred on the lowercase letters
         let author = _as-array(o.author).join(", ")
         block(width: 100%, stroke: (bottom: 0.5pt), inset: (bottom: 0.4em), if edge(left) == left {
           grid(columns: (1fr, auto), gutter: 1.5em, align: bottom, running, [#author #dot])
