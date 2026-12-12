@@ -266,7 +266,7 @@
   let edge(default) = if not o.print-mode { default } else if calc.odd(here().page()) { right } else { left }
   set page(
     paper: "a4",
-    margin: if o.print-mode { (inside: 3cm, outside: 2cm, y: 3cm) } else { (x: 2.5cm, y: 3cm) },
+    margin: if o.print-mode { (inside: 2.5cm, outside: 1.5cm, y: 2.5cm) } else { (x: 2cm, y: 2.5cm) },
     numbering: if o.chapters { "i" } else { "1" }, // see main-matter
     header: context {
       let running = if here().page() > 1 and not _skipped-page() { _running-title(o) }
