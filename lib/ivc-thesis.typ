@@ -11,6 +11,7 @@
 #import "@preview/glossarium:0.5.10": make-glossary, print-glossary, register-glossary
 #import "definitions.typ": ivc-color, tug-color
 #import "ivc-thesis-macros.typ": in-outline, keywords-line, small-heading
+#import "ivc-thesis-theorems.typ": theorem-boxes
 
 #let _defaults = (
   title: [Title],
@@ -349,6 +350,7 @@
 
   set figure(numbering: figure-number)
   show figure.where(placement: none): set block(spacing: 1.6em)
+  show: theorem-boxes // #definition, #theorem, ...
   set math.equation(numbering: n => [(#figure-number(n))])
   show math.equation.where(block: true): set block(spacing: leading + 0.35em)
   show figure.caption: it => align(center, box(align(left, if it.numbering == none { it.body } else [

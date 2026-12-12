@@ -1,6 +1,6 @@
 // Demo body shared by the report and thesis examples: level-1 headings are sections in the report,
 // chapters in the theses.
-#import "/lib/lib.typ": flex-caption
+#import "/lib/lib.typ": corollary, definition, flex-caption, lemma, proof, remark, theorem
 #import "macros.typ": placeholder
 
 = Introduction <sec:intro>
@@ -52,7 +52,22 @@ def bandpower(x, axis=-1):
     return 10 * np.log10(np.mean(x**2, axis=axis))
 ```
 
-=== Training
+== Theory
+#definition[Band power][
+  The _band power_ of a signal $x in RR^n$ is its mean square,
+  $ P(x) = 1/n sum_(i = 1)^n x_i^2. $ <eq:band-power>
+] <def:band-power>
+
+#theorem[Scaling][For every $a in RR$, the band power of @def:band-power satisfies $P(a x) = a^2 P(x)$.] <thm:scaling>
+#proof[Insert $a x$ into @eq:band-power and factor out $a^2$.]
+
+By @thm:scaling, #lorem(25)
+
+#lemma[$P(x) >= 0$, with equality only for $x = 0$.]
+#corollary[The sign of a signal does not change its band power.]
+#remark[Note][#lorem(25)]
+
+== Training
 // long enough for a page without a chapter title
 #for n in (120, 90, 140, 110, 130) [#lorem(n) #parbreak()]
 

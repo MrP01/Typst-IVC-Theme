@@ -154,6 +154,21 @@ not also be a label or a bibliography key.
 Avoid first-use acronyms in content that is measured, e.g. to fit a diagram to the page width: the layout may not
 converge. Use a fixed `scale(96%, reflow: true, ..)` there.
 
+### Definitions and theorems
+
+In reports and theses, `#definition`, `#theorem`, `#proposition`, `#lemma`, `#corollary`, `#axiom`, `#remark` and
+`#example` draw a box in the style of [prettytex](https://github.com/MrP01/prettytex)'s tcolorbox theorems
+(using [showybox](https://typst.app/universe/package/showybox)), `#proof` is plain text with a box at the end:
+
+```typ
+#definition[Band power][The mean square of a signal ...] <def:band-power> // with a title
+#theorem[By @def:band-power, ...] <thm:scaling>                           // without
+#proof[...]
+```
+
+They are figures of their own kind (`figure(kind: "theorem", ..)`), each numbered on its own like figures and tables,
+and `@thm:scaling` gives "Theorem 2.1". A box does not break across pages, so it must be shorter than a page.
+
 ### Passing your own files
 
 Package code cannot read files from your project via plain strings. Wherever the
