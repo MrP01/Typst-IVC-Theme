@@ -271,15 +271,17 @@
     header: context {
       let running = if here().page() > 1 and not _skipped-page() { _running-title(o) }
       if running != none {
-        set text(size: 0.85em, fill: luma(90))
+        set text(fill: luma(90))
         block(width: 100%, stroke: (bottom: 0.5pt), inset: (bottom: 0.4em), align(edge(left), running))
       }
     },
     // "3 / 42" on arabic pages; the front matter (roman) shows only its own number
-    footer: context if not _skipped-page() { align(edge(right), text(size: 0.85em, {
-      text(fill: ivc-color, weight: "bold", counter(page).display())
-      if here().page-numbering() == "1" { text(fill: luma(120), " / " + str(counter(page).final().first())) }
-    })) },
+    footer: context if not _skipped-page() {
+      align(edge(right), {
+        text(fill: ivc-color, weight: "bold", counter(page).display())
+        if here().page-numbering() == "1" { text(fill: luma(120), " / " + str(counter(page).final().first())) }
+      })
+    },
   )
   set text(size: 11pt, font: "New Computer Modern")
   // 1.26em is the baseline distance at line-spacing 1 (0.6em leading + the cap height of the font)
