@@ -52,5 +52,9 @@ def bandpower(x, axis=-1):
     return 10 * np.log10(np.mean(x**2, axis=axis))
 ```
 
+=== Training
+// long enough for a page without a chapter title
+#for n in (120, 90, 140, 110, 130) [#lorem(n) #parbreak()]
+
 = Conclusion
 #lorem(80)
