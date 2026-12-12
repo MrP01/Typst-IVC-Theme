@@ -54,7 +54,13 @@
 // Only pagebreaks here: page()[] in the show rule of a heading would leave the heading's location on the empty page
 #let _break(print-mode, blank: false) = {
   [#metadata(none)<ivc-thesis-break-from>]
-  if blank and not print-mode { pagebreak() + pagebreak() }// a weak one would collapse else { pagebreak(weak: true, to: if print-mode { "odd" }) }
+  // two strong ones for an empty page, a weak one would collapse
+  if blank and not print-mode {
+    pagebreak()
+    pagebreak()
+  } else {
+    pagebreak(weak: true, to: if print-mode { "odd" })
+  }
   [#metadata(none)<ivc-thesis-break-to>]
 }
 #let _skipped-page() = {
