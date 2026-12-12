@@ -223,13 +223,13 @@
 
 // "Chapter 3" above the title
 #let chapter-heading(it) = _chapter(it, num => {
-  v(2cm)
+  v(0.8cm)
   if num != none { block(below: 0.8em, text(size: 1.2em, weight: "bold", fill: ivc-color)[#it.supplement #num]) }
 })
 
 // large chapter number at the top right, above a rule
 #let phd-chapter-heading(it) = _chapter(it, num => {
-  block(width: 100%, height: 7em, align(right + bottom, text(size: 7em, weight: "bold", fill: ivc-color, num)))
+  block(width: 100%, height: if num != none { 5em } else { 2em }, align(right + bottom, text(size: 7em, weight: "bold", fill: ivc-color, num)))
   line(length: 100%, stroke: 1pt)
   v(0.4em)
 })
@@ -242,7 +242,7 @@
   let prev = query(heading.where(level: 1).before(here()))
   if prev.len() == 0 { return none }
   let c = prev.last()
-  if c.numbering != none [#numbering(c.numbering, ..counter(heading).at(c.location()))#h(1em)]
+  if c.numbering != none [#c.supplement #numbering(c.numbering, ..counter(heading).at(c.location()))#h(1em)]
   c.body
 }
 
@@ -271,8 +271,16 @@
     header: context {
       let running = if here().page() > 1 and not _skipped-page() { _running-title(o) }
       if running != none {
-        set text(fill: luma(90))
-        block(width: 100%, stroke: (bottom: 0.5pt), inset: (bottom: 0.4em), align(edge(left), running))
+        set text(fill: luma(90), hyphenate: false)
+        set par(justify: false, leading: 0.5em) // long titles take two lines
+        // chapter on the left, author on the right; mirrored on the right-hand pages of print mode
+        let dot = box(baseline: -0.14em, circle(radius: 0.2em, fill: ivc-color))
+        let author = _as-array(o.author).join(", ")
+        block(width: 100%, stroke: (bottom: 0.5pt), inset: (bottom: 0.4em), if edge(left) == left {
+          grid(columns: (1fr, auto), gutter: 1.5em, align: bottom, running, [#author #dot])
+        } else {
+          grid(columns: (auto, 1fr), gutter: 1.5em, align: (left + bottom, right + bottom), [#dot #author], running)
+        })
       }
     },
     // "3 / 42" on arabic pages; the front matter (roman) shows only its own number
