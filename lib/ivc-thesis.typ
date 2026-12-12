@@ -9,7 +9,7 @@
 // The templates only set the layout and the info shared by several places (title, author, keywords, kind, acronyms).
 // What is rendered, and in which order, is up to the document: #render-title-page(..), #abstract[..], ...
 #import "@preview/glossarium:0.5.10": make-glossary, print-glossary, register-glossary
-#import "definitions.typ": ivc-color, link-color, tug-color
+#import "definitions.typ": ivc-color, tug-color
 #import "ivc-thesis-macros.typ": in-outline, keywords-line, small-heading
 
 #let _defaults = (
@@ -23,6 +23,8 @@
   chapters: false,
   chapter-heading: none,
   line-spacing: 1,
+  link-color: true,
+  link-underline: false,
   blank-pages: false,
   print-mode: false,
 )
@@ -242,7 +244,7 @@
   let prev = query(heading.where(level: 1).before(here()))
   if prev.len() == 0 { return none }
   let c = prev.last()
-  if c.numbering != none [#c.supplement #numbering(c.numbering, ..counter(heading).at(c.location()))#h(1em)]
+  if c.numbering != none [#c.supplement #numbering(c.numbering, ..counter(heading).at(c.location())). ]
   c.body
 }
 
@@ -253,6 +255,7 @@
 // Info: title, author ("Name" or an array of names), keywords (strings), kind, degree, programme,
 // acronyms (glossarium entries, for #gls and #render-acronyms).
 // Layout: line-spacing (factor, like \linespread), blank-pages (an empty page after every chapter),
+// link-color, link-underline (URLs, citations and references in ivc-color / underlined; not contents and acronyms),
 // print-mode (for two-sided printing: mirrored margins, headers and footers, chapters start on right-hand pages).
 // Hooks for derived templates: chapters, chapter-heading(it).
 #let report(..args) = {
@@ -296,7 +299,17 @@
   let leading = 0.6em + (o.line-spacing - 1) * 1.26em
   set par(justify: true, leading: leading, spacing: leading, first-line-indent: 1.2em)
   set list(marker: text(fill: ivc-color)[•])
-  show link: it => if type(it.dest) == str { text(fill: link-color, it) } else { it } // URLs; refs, cites, outlines stay
+  // links: URLs, citations, references to figures, sections, ...
+  let link-style(it) = {
+    let it = if o.link-underline { underline(it) } else { it }
+    if o.link-color { text(fill: ivc-color, it) } else { it }
+  }
+  show link: it => if type(it.dest) == str { link-style(it) } else { it } // the others: contents, acronyms, ...
+  show cite.where(form: "normal"): link-style
+  show ref: it => {
+    let el = it.element // none: a citation, see above
+    if el == none or (el.func() == figure and el.kind == "glossarium_entry") { it } else { link-style(it) }
+  }
 
   set heading(numbering: if not o.chapters { "1.1" }, outlined: not o.chapters) // see main-matter
   show heading.where(level: 5): set heading(numbering: none, outlined: false) // \paragraph
