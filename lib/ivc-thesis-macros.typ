@@ -15,12 +15,18 @@
   block(above: 1.5em)[*#title:* #h(0.5em) #keywords.join(" · ")]
 }
 
+// line-spacing 1 whatever the document's: captions, bibliography, other full references (#show: compact-lines)
+#let compact-lines(body) = {
+  set par(leading: 0.6em, spacing: 0.6em + 0.12cm) // \bibitemsep of prettytex
+  body
+}
+
 // full references of the publications a chapter is based on (none = unpublished),
 // e.g. #this-chapter-is-based-on(<key1>, <key2>)
 #let this-chapter-is-based-on(..sources) = {
   small-heading[Based on]
   if sources.pos().len() == 0 [Unpublished work.] else {
-    list(spacing: 1em, ..sources.pos().map(k => cite(k, form: "full")))
+    compact-lines(list(spacing: 1em, ..sources.pos().map(k => cite(k, form: "full"))))
   }
 }
 

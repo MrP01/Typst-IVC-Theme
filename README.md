@@ -116,7 +116,7 @@ Functions:
 
 Helpers (also usable without the templates): `chapter-outline()` (contents of the current chapter),
 `this-chapter-is-based-on(<key>, ..)`, `flex-caption[short][long]` (short caption in the lists of figures),
-`small-heading[..]`, and `figure-number` for packages with their own figure numbering,
+`small-heading[..]`, `compact-lines[..]` (line-spacing 1, as in captions and references), and `figure-number` for packages with their own figure numbering,
 e.g. `subpar.grid.with(numbering: figure-number, numbering-sub-ref: figure-number)`.
 
 Each part is also available as a submodule:

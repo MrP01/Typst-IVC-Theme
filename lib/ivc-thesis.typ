@@ -10,7 +10,7 @@
 // What is rendered, and in which order, is up to the document: #render-title-page(..), #abstract[..], ...
 #import "@preview/glossarium:0.5.10": make-glossary, print-glossary, register-glossary
 #import "definitions.typ": ivc-color, tug-color
-#import "ivc-thesis-macros.typ": in-outline, keywords-line, small-heading
+#import "ivc-thesis-macros.typ": compact-lines, in-outline, keywords-line, small-heading
 #import "ivc-thesis-theorems.typ": theorem-boxes
 
 #let _defaults = (
@@ -343,7 +343,7 @@
   // 1.26em is the baseline distance at line-spacing 1 (0.6em leading + the cap height of the font)
   let leading = 0.6em + (o.line-spacing - 1) * 1.26em
   set par(justify: true, leading: leading, spacing: leading + 0.35em, first-line-indent: 1.2em) // \parskip, 0.75em in prettytex
-  show bibliography: set par(spacing: leading + 0.12cm) // \bibitemsep of prettytex
+  show bibliography: compact-lines
   set list(marker: text(fill: ivc-color)[•])
   // links: URLs, citations, references to figures, sections, ...
   let link-style(it) = {
@@ -378,9 +378,13 @@
   show: theorem-boxes // #definition, #theorem, ...
   set math.equation(numbering: n => [(#figure-number(n))])
   show math.equation.where(block: true): set block(spacing: leading + 0.35em)
-  show figure.caption: it => align(center, box(align(left, if it.numbering == none { it.body } else [
-    #text(weight: "bold", fill: ivc-color)[#it.supplement~#it.counter.display(it.numbering)#it.separator]#it.body
-  ])))
+  show figure.where(kind: table): set figure.caption(position: top)
+  show figure.caption: set text(size: 10pt)
+  show figure.caption: it => align(center, box(inset: (x: 1.5em), align(left, compact-lines(
+    if it.numbering == none { it.body } else [
+      #text(weight: "bold", fill: ivc-color)[#it.supplement~#it.counter.display(it.numbering)#it.separator]#it.body
+    ],
+  ))))
   show raw.where(block: true): set block(fill: luma(245), inset: 0.8em, radius: 3pt, width: 100%)
   show outline: it => in-outline.update(true) + it + in-outline.update(false) // for flex-caption
 
