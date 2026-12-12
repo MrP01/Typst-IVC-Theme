@@ -18,7 +18,7 @@
 )
 #render-affidavit()
 #acknowledgements[#lorem(60)]
-#abstract[We classify #gls("eeg") recordings. #lorem(150)]
+#abstract[We classify @eeg recordings. #lorem(150)]
 #kurzfassung(keywords: ("EEG", "Interpretierbarkeit", "Visual Analytics"))[
   Deutsche Kurzfassung der Arbeit. #lorem(80)
 ]

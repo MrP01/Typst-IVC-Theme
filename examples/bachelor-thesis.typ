@@ -13,7 +13,7 @@
   supervisors: [Carl Friedrich Gauss],
   date: datetime(day: 27, month: 9, year: 2026),
 )
-#abstract[We classify #gls("eeg") recordings. #lorem(120)]
+#abstract[We classify @eeg recordings. #lorem(120)]
 #thesis-outline()
 
 #show: main-matter

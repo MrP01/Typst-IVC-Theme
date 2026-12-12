@@ -7,7 +7,7 @@
   list-of-tables, main-matter, master-thesis, phd-thesis, render-acronyms, render-affidavit, render-references,
   render-title-block, render-title-page, report, thesis-appendix,
 )
-#import "@preview/glossarium:0.5.10": gls, glspl // for the acronyms of reports and theses
+#import "@preview/glossarium:0.5.10": gls, gls-long, gls-short, glspl // for the acronyms of reports and theses
 #import "ivc-thesis-macros.typ": *
 
 // submodules: #import "@preview/ivc-theme:0.1.0": poster, presentation, open-projects, thesis

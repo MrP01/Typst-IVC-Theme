@@ -68,7 +68,7 @@ Reports and theses (extending [definitely-not-isec-thesis](https://typst.app/uni
 
 #show: main-matter // page numbers 1, 2, ... and numbered chapters from here on
 = Introduction
-We record #gls("eeg") ...
+We record @eeg ...
 
 #list-of-figures()
 #list-of-tables()
@@ -92,7 +92,7 @@ Template options:
 
 - `title`, `author` (a name or an array of names), `keywords` (strings): PDF metadata, title page, running header, abstract
 - `kind`, `degree`, `programme`: wording of the title page and affidavit, preset by each template
-- `acronyms`: [glossarium](https://typst.app/universe/package/glossarium) entries, used with `#gls("key")` / `#glspl("key")`
+- `acronyms`: [glossarium](https://typst.app/universe/package/glossarium) entries, see [Acronyms](#acronyms)
 - `line-spacing`: factor, like `\linespread`
 - `blank-pages: true`: an empty page after every chapter (`#blank-page` adds one anywhere else)
 - `print-mode: true`: for two-sided printing. Mirrored margins, headers and page numbers on the outer edge, everything
@@ -128,6 +128,29 @@ Each part is also available as a submodule:
 Full examples: [`examples/presentation.typ`](examples/presentation.typ), [`examples/poster.typ`](examples/poster.typ),
 [`examples/seminar-report.typ`](examples/seminar-report.typ), [`examples/bachelor-thesis.typ`](examples/bachelor-thesis.typ),
 [`examples/master-thesis.typ`](examples/master-thesis.typ), [`examples/phd-thesis.typ`](examples/phd-thesis.typ).
+
+### Acronyms
+
+The theme loads [glossarium](https://typst.app/universe/package/glossarium) and sets it up with the `acronyms` you pass
+to the template, so do not import it yourself. Print the list with `#render-acronyms()`: without it, the references
+below have no target and fail to compile.
+
+Prefer the `@` notation, it needs no import in chapter files:
+
+| Write                     | For                                                  |
+| ------------------------- | ---------------------------------------------------- |
+| `@eeg`                    | normal use, written out the first time               |
+| `@eeg:pl`                 | plural                                               |
+| `@eeg:short`, `@eeg:long` | always the short or the long form                    |
+| `@Eeg`                    | capitalised, e.g. at the start of a sentence         |
+| `@eeg\-based`, `@eeg[]s`  | directly followed by a hyphen or letter              |
+
+`#gls("eeg")` and `#glspl("eeg")` do the same, and are needed for options (`#gls("eeg", first: true)`,
+`#gls("eeg", display: [..])`) and for keys in variables. Suffixes cannot be chained (`@eeg:short:pl`), and a key must
+not also be a label or a bibliography key.
+
+Avoid first-use acronyms in content that is measured, e.g. to fit a diagram to the page width: the layout may not
+converge. Use a fixed `scale(96%, reflow: true, ..)` there.
 
 ### Passing your own files
 
