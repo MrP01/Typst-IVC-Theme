@@ -322,9 +322,9 @@
         set text(hyphenate: false)
         set par(justify: false, leading: 0.5em) // long titles take two lines
         // chapter on the left, author on the right; mirrored on the right-hand pages of print mode
-        let dot = box(baseline: -0.12em, inset: (left: 0.2mm, right: 1.4mm), circle(radius: 0.15em, fill: ivc-color)) // centred on the lowercase letters
+        let dot = box(baseline: -0.12em, inset: (left: 0.5mm, right: 1.4mm), circle(radius: 0.15em, fill: ivc-color)) // centred on the lowercase letters
         let author = _as-array(o.author).join(", ")
-        block(width: 100%, stroke: (bottom: 0.5pt + luma(180)), inset: (bottom: 0.67em), if edge(left) == left {
+        block(width: 100%, stroke: (bottom: 0.5pt + luma(180)), inset: (bottom: 0.6em), if edge(left) == left {
           grid(columns: (1fr, auto), gutter: 1.5em, align: bottom, running, [#author #dot])
         } else {
           grid(columns: (auto, 1fr), gutter: 1.5em, align: (left + bottom, right + bottom), [#dot #author], running)
