@@ -26,7 +26,21 @@
 #let this-chapter-is-based-on(..sources) = {
   small-heading[Based on]
   if sources.pos().len() == 0 [Unpublished work.] else {
-    compact-lines(list(spacing: 1em, ..sources.pos().map(k => cite(k, form: "full"))))
+    // laid out like the bibliography: [number] reference
+    let full(k) = {
+      show regex("^\\[\\d+\\]\\s*"): none // the full form repeats the number
+      cite(k, form: "full")
+    }
+    let number(k) = {
+      show regex(".+"): set text(fill: black) // not coloured like other citations; on the text to win over link-style
+      cite(k)
+    }
+    compact-lines(context grid(
+      columns: (auto, 1fr),
+      column-gutter: 0.65em,
+      row-gutter: par.spacing,
+      ..sources.pos().map(k => (number(k), full(k))).flatten(),
+    ))
   }
 }
 
