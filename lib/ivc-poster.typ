@@ -8,30 +8,42 @@
 // ------------------------------------------
 // THEMES
 //
-#let _default-themes = (light: (
-  paper-fill: rgb("#fdfbf8"),
-  card-fill: rgb("#ffffff"),
-  card-border: rgb("#aba6a6"),
-  title: rgb("#1a1a1a"),
-  heading: rgb("#1a1a1a"),
-  text: rgb("#1a1a1a"),
-  accent: rgb("#1a1a1a"),
-  footer-text: rgb("#535755"),
-), dark: (
-  paper-fill: rgb("#1a1a1a"),
-  card-fill: rgb("#141414"),
-  card-border: rgb("#3f3f3f"),
-  title: rgb("#ffffff"),
-  heading: rgb("#ffffff"),
-  text: rgb("#ffffff"),
-  accent: rgb("#fffdfe"),
-  footer-text: rgb("#808080"),
-))
+#let _default-themes = (
+  light: (
+    paper-fill: rgb("#fdfbf8"),
+    card-fill: rgb("#ffffff"),
+    card-border: rgb("#aba6a6"),
+    title: rgb("#1a1a1a"),
+    heading: rgb("#1a1a1a"),
+    text: rgb("#1a1a1a"),
+    accent: rgb("#1a1a1a"),
+    footer-text: rgb("#535755"),
+  ),
+  dark: (
+    paper-fill: rgb("#1a1a1a"),
+    card-fill: rgb("#141414"),
+    card-border: rgb("#3f3f3f"),
+    title: rgb("#ffffff"),
+    heading: rgb("#ffffff"),
+    text: rgb("#ffffff"),
+    accent: rgb("#fffdfe"),
+    footer-text: rgb("#808080"),
+  ),
+)
 
 // ------------------------------------------
 // SIZES
 //
-#let _default-sizes = (title: 65pt, authors: 22pt, affiliations: 19pt, body: 20pt, h1: 35pt, h2: 29pt, card: 20pt, footer: 24pt)
+#let _default-sizes = (
+  title: 65pt,
+  authors: 22pt,
+  affiliations: 19pt,
+  body: 20pt,
+  h1: 35pt,
+  h2: 29pt,
+  card: 20pt,
+  footer: 24pt,
+)
 
 // ------------------------------------------
 // FONTS
@@ -111,10 +123,13 @@
 
   let render-authors-and-logos() = {
     if header-logo-left != none {
-      box(align(
-        left + horizon,
-        if type(header-logo-left) == content { header-logo-left } else { image(header-logo-left, height: 3.5cm) },
-      ), width: 15%)
+      box(
+        align(
+          left + horizon,
+          if type(header-logo-left) == content { header-logo-left } else { image(header-logo-left, height: 3.5cm) },
+        ),
+        width: 15%,
+      )
       h(1fr)
     }
     box(width: 70%)[
@@ -135,10 +150,13 @@
     ]
     if header-logo-right != none {
       h(1fr)
-      box(align(
-        right + horizon,
-        if type(header-logo-right) == content { header-logo-right } else { image(header-logo-right, height: 3.5cm) },
-      ), width: 15%)
+      box(
+        align(
+          right + horizon,
+          if type(header-logo-right) == content { header-logo-right } else { image(header-logo-right, height: 3.5cm) },
+        ),
+        width: 15%,
+      )
     }
   }
 

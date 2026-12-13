@@ -1,6 +1,6 @@
 #import "@preview/touying:0.7.4": *
 #import themes.simple: *
-#import "/lib/lib.typ": ivc-theme, slide, title-slide, title-slide-open-projects, footcite, ivc-color, focus-slide
+#import "/lib/lib.typ": focus-slide, footcite, ivc-color, ivc-theme, slide, title-slide, title-slide-open-projects
 
 #show: ivc-theme.with(
   aspect-ratio: "16-9",

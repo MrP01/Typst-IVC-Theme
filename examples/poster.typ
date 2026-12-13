@@ -5,11 +5,19 @@
 #show: placard.with(
   title: [#toolname: A Fully Interpretable EEG Dementia Screening Assistant],
   authors: ([Leonhard Euler#super[1]],),
-  affiliations: ([Institute of Visual Computing, Graz University of Technology, Austria], [University of Padova, Italy],),
+  affiliations: (
+    [Institute of Visual Computing, Graz University of Technology, Austria],
+    [University of Padova, Italy],
+  ),
   num-columns: 1,
   paper: "a0",
   flipped: false,
-  colors: (accent: rgb("#7593e6"), title: rgb("#1a1a1a"), paper-fill: rgb("#f4f7f9"), card-fill: rgb("#f4f7f9")),
+  colors: (
+    accent: rgb("#7593e6"),
+    title: rgb("#1a1a1a"),
+    paper-fill: rgb("#f4f7f9"),
+    card-fill: rgb("#f4f7f9"),
+  ),
   sizes: (card: 26pt, h1: 34pt, h2: 28pt, body: 32pt, authors: 23pt),
   margin: (top: 1.8cm, bottom: 2.6cm, x: 1.8cm),
   footer: (
@@ -29,11 +37,15 @@
 
 #placeholder(height: 20cm)[Poster Headline]
 
-#grid(columns: (1fr, 1fr, 1fr), gutter: 1.2em, ..([Method], [Evaluation], [Results]).map(title => card(title: title)[
-  #lorem(40)
-  #align(center, placeholder(width: 80%, height: 12cm)[Figure])
-  #lorem(20)
-]))
+#grid(columns: (1fr, 1fr, 1fr), gutter: 1.2em, ..(
+    [Method],
+    [Evaluation],
+    [Results],
+  ).map(title => card(title: title)[
+    #lorem(40)
+    #align(center, placeholder(width: 80%, height: 12cm)[Figure])
+    #lorem(20)
+  ]))
 
 #lorem(50)
 #placeholder(height: 10cm)[More Content]
@@ -109,4 +121,7 @@
   A neurologist confirmed the pipeline matches clinical reasoning, especially for healthy-vs.-dementia screening.
   *Future work:* broader usability study, additional cohorts, live-streamed EEG, counterfactual explanations.
 ]
-#align(center, text(size: 20pt, style: "italic")[Open source -- try it live at #demourl])
+#align(center, text(
+  size: 20pt,
+  style: "italic",
+)[Open source -- try it live at #demourl])

@@ -20,7 +20,9 @@
 
 #let requirement(n) = strong[R#n]
 
-#let demourl = link("https://hereditary-eu.github.io/demos/systems/eeglass/")[demos.hereditary-project.eu/systems/eeglass/]
+#let demourl = link(
+  "https://hereditary-eu.github.io/demos/systems/eeglass/",
+)[demos.hereditary-project.eu/systems/eeglass/]
 #let live-demourl = link("https://hereditary.cgv.tugraz.at/all-in-on-eeg/")[hereditary.cgv.tugraz.at/all-in-on-eeg/]
 #let repourl = link("https://github.com/hereditary-eu/EEGlass")[github.com/hereditary-eu/EEGlass]
 #let paperurl = link(
@@ -32,6 +34,10 @@
   height: height,
   radius: 12pt,
   stroke: 0.5pt + ivc-color.lighten(50%),
-  fill: tiling(size: (8pt, 8pt), place(line(start: (0%, 100%), end: (100%, 0%), stroke: 0.5pt + ivc-color.lighten(70%)))),
+  fill: tiling(size: (8pt, 8pt), place(line(
+    start: (0%, 100%),
+    end: (100%, 0%),
+    stroke: 0.5pt + ivc-color.lighten(70%),
+  ))),
   align(center + horizon, box(inset: 4pt, radius: 2pt, text(fill: ivc-color, size: 0.8em, label))),
 )

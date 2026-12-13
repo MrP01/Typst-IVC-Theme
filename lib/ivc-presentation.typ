@@ -21,44 +21,60 @@
         name: "background",
       )
 
-      content((to: "background.north-west", rel: (1em, -2em)), anchor: "north-west", block({
-        image("assets/ivc-logo.pdf", width: 30mm, fit: "cover")
-        v(2em)
+      content(
+        (to: "background.north-west", rel: (1em, -2em)),
+        anchor: "north-west",
+        block(
+          {
+            image("assets/ivc-logo.pdf", width: 30mm, fit: "cover")
+            v(2em)
 
-        block({
-          set text(size: 1.5em, fill: self.colors.primary)
-          if info.title != none {
-            set text(weight: "extrabold")
-            block(info.title, width: 24em)
-          }
-          set text(size: 0.7em, fill: self.colors.neutral-darkest)
-          if info.author != none {
-            block(info.author, width: 28em)
-          }
-          set text(size: 0.8em, fill: self.colors.neutral-darkest, weight: "light")
-          if info.date != none {
-            block(utils.display-info-date(self), width: 25em)
-          }
-          if "additional_info" in info and info.additional_info != none {
-            block(info.additional_info, width: 28em)
-          }
-        }, inset: (x: margin_left - 1em))
-      }, fill: rgb("#ffffff64")), name: "ivc-logo")
+            block(
+              {
+                set text(size: 1.5em, fill: self.colors.primary)
+                if info.title != none {
+                  set text(weight: "extrabold")
+                  block(info.title, width: 24em)
+                }
+                set text(size: 0.7em, fill: self.colors.neutral-darkest)
+                if info.author != none {
+                  block(info.author, width: 28em)
+                }
+                set text(size: 0.8em, fill: self.colors.neutral-darkest, weight: "light")
+                if info.date != none {
+                  block(utils.display-info-date(self), width: 25em)
+                }
+                if "additional_info" in info and info.additional_info != none {
+                  block(info.additional_info, width: 28em)
+                }
+              },
+              inset: (x: margin_left - 1em),
+            )
+          },
+          fill: rgb("#ffffff64"),
+        ),
+        name: "ivc-logo",
+      )
 
-      content((to: "background.north-east", rel: (-1em, -2em)), anchor: "north-east", block(
-        {
-          set align(right)
-          image("assets/tugraz-logo.pdf", width: 30mm)
-          v(-0.5em)
-          set text(size: 0.7em, fill: self.colors.neutral-darkest, weight: "light", font: "PT Sans Caption")
-          [
-            SCIENCE \
-            PASSION \
-            TECHNOLOGY
-          ]
-        },
-        // fill: rgb("#f8f7f7bb")
-      ), name: "tug-logo")
+      content(
+        (to: "background.north-east", rel: (-1em, -2em)),
+        anchor: "north-east",
+        block(
+          {
+            set align(right)
+            image("assets/tugraz-logo.pdf", width: 30mm)
+            v(-0.5em)
+            set text(size: 0.7em, fill: self.colors.neutral-darkest, weight: "light", font: "PT Sans Caption")
+            [
+              SCIENCE \
+              PASSION \
+              TECHNOLOGY
+            ]
+          },
+          // fill: rgb("#f8f7f7bb")
+        ),
+        name: "tug-logo",
+      )
 
       rect(
         (to: "background.south-east", rel: (0em, 2em)),
@@ -74,17 +90,25 @@
       //   fill: self.colors.primary,
       //   stroke: none,
       // )
-      content((to: "bottom-bar.north-west", rel: (2em, -0.7em)), anchor: "south-west", block({
-        set text(size: 0.7em, fill: self.colors.neutral-darkest, weight: "light", font: "PT Sans Caption")
-        set align(horizon + left)
-        if info.institution != none {
-          block(info.institution)
-        }
-        if info.institute_url != none {
-          block(info.institute_url)
-        }
-        // [Testassociation of Graz University of Technology]
-      }, height: 0em), name: "institution")
+      content(
+        (to: "bottom-bar.north-west", rel: (2em, -0.7em)),
+        anchor: "south-west",
+        block(
+          {
+            set text(size: 0.7em, fill: self.colors.neutral-darkest, weight: "light", font: "PT Sans Caption")
+            set align(horizon + left)
+            if info.institution != none {
+              block(info.institution)
+            }
+            if info.institute_url != none {
+              block(info.institute_url)
+            }
+            // [Testassociation of Graz University of Technology]
+          },
+          height: 0em,
+        ),
+        name: "institution",
+      )
 
       // add an arrow to the institute content i.e. > ivc.tugraz.at but draw it using lines
       circle(
@@ -123,9 +147,10 @@
   let sections = query(heading.where(level: 1))
 
   // last section that started at or before this point - had to modify without before!
-  let current = query(heading
-  .where(level: 1)
-  .before(inclusive: false, utils.current-heading().location())).at(-1, default: none)
+  let current = query(heading.where(level: 1).before(inclusive: false, utils.current-heading().location())).at(
+    -1,
+    default: none,
+  )
 
   for s in sections {
     let is-current = current != none and s.location() == current.location()
@@ -188,6 +213,7 @@
               [
 
               ],
+
               cetz.canvas({
                 import cetz.draw: *
                 rect(
@@ -215,7 +241,10 @@
                   }
                 }),
                 // per-slide content for the right of the title, see header-aside()
-                context query(<ivc-header-aside>).filter(m => m.location().page() == here().page()).map(m => m.value).join(),
+                context query(<ivc-header-aside>)
+                  .filter(m => m.location().page() == here().page())
+                  .map(m => m.value)
+                  .join(),
               ),
             )
           },
@@ -320,7 +349,12 @@
       enable-nav: true,
     ),
     config-methods(alert: utils.alert-with-primary-color),
-    config-colors(tug: tug-color, primary: ivc-color, neutral-lightest: rgb("#e4e4e4"), neutral-darkest: rgb("#171717")),
+    config-colors(
+      tug: tug-color,
+      primary: ivc-color,
+      neutral-lightest: rgb("#e4e4e4"),
+      neutral-darkest: rgb("#171717"),
+    ),
     config-store(
       title: none,
       footer: footer,
@@ -347,9 +381,12 @@
     show "]": none
     ks.map(k => cite(k)).join()
   }
-  footnote(numbering: _ => marker, {
-    set text(size: 14pt)
-    ks.map(k => cite(k, style: "assets/fullcite.csl")).join(linebreak()) + "."
-  })
+  footnote(
+    numbering: _ => marker,
+    {
+      set text(size: 14pt)
+      ks.map(k => cite(k, style: "assets/fullcite.csl")).join(linebreak()) + "."
+    },
+  )
 }
 

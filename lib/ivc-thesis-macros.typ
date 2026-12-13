@@ -2,7 +2,13 @@
 #import "definitions.typ": ivc-color
 
 // small all-caps label, e.g. for the chapter front matter below
-#let small-heading(body) = block(above: 2em, below: 1em, text(size: 0.8em, weight: "bold", tracking: 0.06em, fill: ivc-color, upper(body)))
+#let small-heading(body) = block(above: 2em, below: 1em, text(
+  size: 0.8em,
+  weight: "bold",
+  tracking: 0.06em,
+  fill: ivc-color,
+  upper(body),
+))
 
 // "Keywords: a · b · c"
 #let keywords-line(title, keywords) = if keywords.len() > 0 {

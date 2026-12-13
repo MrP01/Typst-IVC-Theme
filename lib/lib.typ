@@ -1,28 +1,11 @@
 #import "definitions.typ": *
 #import "ivc-presentation.typ": *
-#import "ivc-open-projects.typ": title-slide-open-projects, project-type
-#import "ivc-poster.typ": placard, card
+#import "ivc-open-projects.typ": project-type, title-slide-open-projects
+#import "ivc-poster.typ": card, placard
 #import "ivc-thesis.typ": (
-  abstract,
-  acknowledgements,
-  bachelor-thesis,
-  blank-page,
-  figure-number,
-  kurzfassung,
-  list-of-figures,
-  list-of-listings,
-  list-of-tables,
-  main-matter,
-  master-thesis,
-  phd-thesis,
-  render-acronyms,
-  render-affidavit,
-  render-references,
-  render-title-block,
-  render-title-page,
-  report,
-  thesis-appendix,
-  thesis-part,
+  abstract, acknowledgements, bachelor-thesis, blank-page, figure-number, kurzfassung, list-of-figures,
+  list-of-listings, list-of-tables, main-matter, master-thesis, phd-thesis, render-acronyms, render-affidavit,
+  render-references, render-title-block, render-title-page, report, thesis-appendix, thesis-part,
 )
 #import "@preview/glossarium:0.5.10": gls, gls-long, gls-short, glspl // for the acronyms of reports and theses
 #import "ivc-thesis-theorems.typ": axiom, corollary, definition, example, lemma, proof, proposition, remark, theorem

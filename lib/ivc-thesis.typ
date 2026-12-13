@@ -36,7 +36,9 @@
 // Hand it to packages with their own numbering: subpar.grid(numbering: figure-number, numbering-sub-ref: figure-number)
 #let figure-number(..n) = if _info.get().chapters {
   numbering(if _appendix.get() { "A.1a" } else { "1.1a" }, counter(heading).get().first(), ..n.pos())
-} else { numbering("1a", ..n.pos()) }
+} else {
+  numbering("1a", ..n.pos())
+}
 
 #let _as-array(x) = if type(x) == array { x } else { (x,) }
 #let _date(d) = if type(d) == datetime { d.display("[month repr:long] [year]") } else { d }
@@ -67,8 +69,8 @@
 #let _skipped-page() = {
   let p = here().page()
   query(<ivc-thesis-break-from>)
-  .zip(query(<ivc-thesis-break-to>))
-  .any(((from, to)) => from.location().page() < p and p < to.location().page())
+    .zip(query(<ivc-thesis-break-to>))
+    .any(((from, to)) => from.location().page() < p and p < to.location().page())
 }
 
 #let _empty-page = page(header: none, footer: none)[]
@@ -172,7 +174,9 @@
 // unnumbered chapter in theses, small label in reports
 #let _front-heading(title) = context if _info.get().chapters {
   heading(numbering: none, outlined: false, title)
-} else { small-heading(title) }
+} else {
+  small-heading(title)
+}
 
 #let acknowledgements(body) = _front-heading[Acknowledgements] + body
 #let abstract(body) = {
@@ -325,9 +329,19 @@
         let dot = box(baseline: -0.12em, inset: (left: 0.5mm, right: 1.4mm), circle(radius: 0.15em, fill: ivc-color)) // centred on the lowercase letters
         let author = _as-array(o.author).join(", ")
         block(width: 100%, stroke: (bottom: 0.5pt + luma(180)), inset: (bottom: 0.6em), if edge(left) == left {
-          grid(columns: (1fr, auto), gutter: 1.5em, align: bottom, running, [#author #dot])
+          grid(
+            columns: (1fr, auto),
+            gutter: 1.5em,
+            align: bottom,
+            running, [#author #dot],
+          )
         } else {
-          grid(columns: (auto, 1fr), gutter: 1.5em, align: (left + bottom, right + bottom), [#dot #author], running)
+          grid(
+            columns: (auto, 1fr),
+            gutter: 1.5em,
+            align: (left + bottom, right + bottom),
+            [#dot #author], running,
+          )
         })
       }
     },
@@ -371,7 +385,9 @@
     let after-chapter = prev.len() > 0 and prev.last().numbering != none
     _break(o.print-mode, blank: o.blank-pages and after-chapter)
     (o.chapter-heading)(it)
-  } else { it }
+  } else {
+    it
+  }
 
   set figure(numbering: figure-number)
   show figure.where(placement: none): set block(spacing: 1.6em)
@@ -380,7 +396,9 @@
   show math.equation.where(block: true): set block(spacing: leading + 0.35em)
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: set text(size: 10pt)
-  show figure.caption: it => align(center, box(inset: (x: 1.5em), align(left, compact-lines(if it.numbering == none { it.body } else [
+  show figure.caption: it => align(center, box(inset: (x: 1.5em), align(left, compact-lines(if it.numbering == none {
+    it.body
+  } else [
     #text(weight: "bold", fill: ivc-color)[#it.supplement~#it.counter.display(it.numbering)#it.separator]#it.body
   ]))))
   show raw.where(block: true): set block(fill: luma(245), inset: 0.8em, radius: 3pt, width: 100%)
