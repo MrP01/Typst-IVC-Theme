@@ -380,11 +380,9 @@
   show math.equation.where(block: true): set block(spacing: leading + 0.35em)
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: set text(size: 10pt)
-  show figure.caption: it => align(center, box(inset: (x: 1.5em), align(left, compact-lines(
-    if it.numbering == none { it.body } else [
-      #text(weight: "bold", fill: ivc-color)[#it.supplement~#it.counter.display(it.numbering)#it.separator]#it.body
-    ],
-  ))))
+  show figure.caption: it => align(center, box(inset: (x: 1.5em), align(left, compact-lines(if it.numbering == none { it.body } else [
+    #text(weight: "bold", fill: ivc-color)[#it.supplement~#it.counter.display(it.numbering)#it.separator]#it.body
+  ]))))
   show raw.where(block: true): set block(fill: luma(245), inset: 0.8em, radius: 3pt, width: 100%)
   show outline: it => in-outline.update(true) + it + in-outline.update(false) // for flex-caption
 

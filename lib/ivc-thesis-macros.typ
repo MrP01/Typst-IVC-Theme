@@ -21,15 +21,19 @@
   body
 }
 
+// IEEE, but with all authors instead of "et al."
+#let _all-authors-style = bytes(read("assets/fullcite.csl").replace(regex(" et-al-[a-z-]+=\"\\d+\""), ""))
+
 // full references of the publications a chapter is based on (none = unpublished),
 // e.g. #this-chapter-is-based-on(<key1>, <key2>)
-#let this-chapter-is-based-on(..sources) = {
+// style-reference: (key, reference) => content, e.g. to highlight names
+#let this-chapter-is-based-on(..sources, style-reference: (key, reference) => reference) = {
   small-heading[Based on]
   if sources.pos().len() == 0 [Unpublished work.] else {
     // laid out like the bibliography: [number] reference
     let full(k) = {
       show regex("^\\[\\d+\\]\\s*"): none // the full form repeats the number
-      cite(k, form: "full")
+      style-reference(k, cite(k, form: "full", style: _all-authors-style))
     }
     let number(k) = {
       show regex(".+"): set text(fill: black) // not coloured like other citations; on the text to win over link-style
