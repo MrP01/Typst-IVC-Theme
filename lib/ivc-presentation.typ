@@ -137,139 +137,148 @@
   }
 }
 
-#let slide(title: auto, ..args) = touying-slide-wrapper(self => {
-  let info = self.info + args.named()
-  if title != auto {
-    self.store.title = title
-  }
-  // set page
-  let header(self) = {
-    set align(top)
+#let slide(title: auto, ..args) = touying-slide-wrapper(
+  self => {
+    let info = self.info + args.named()
+    if title != auto {
+      self.store.title = title
+    }
+    // set page
+    let header(self) = {
+      set align(top)
 
-    layout(size => block(fill: white, width: 100%, height: 100%, {
-      grid(
-        columns: (margin_left, size.width - margin_left - margin_right, margin_right),
-        rows: (header_depth, self.store.header-title-height),
-        [],
-        cetz.canvas({
-          import cetz.draw: *
-          rect(
-            (0, 0),
-            (size.width - margin_right - margin_left, header_depth),
-            fill: white,
-            stroke: none,
-            // stroke: 1pt + self.colors.primary + bottom,
-            name: "background",
-          )
-          line(
-            (to: "background.south-west", rel: (0em, 0em)),
-            (to: "background.south-east", rel: (0em, 0em)),
-            stroke: 1pt + black,
-          )
-          content((to: "background.east", rel: (0em, 0em)), anchor: "east", block({
-            image("assets/tugraz-logo.pdf", width: 30mm)
-          }))
-          content((to: "background.west", rel: (0em, 0em)), anchor: "west", block({
-            set text(size: 0.9em, fill: black, weight: "extrabold")
-            if self.at("enable-nav") == false {} else {
-              nav(normal_color: gray, current_color: self.colors.primary)
-            }
-            // components.custom-progressive-outline(
-            //   level: 1,
-            // )
-          }))
-        }),
-        [
+      layout(
+        size => block(
+          fill: white,
+          width: 100%,
+          height: 100%,
+          {
+            grid(
+              columns: (margin_left, size.width - margin_left - margin_right, margin_right),
+              rows: (header_depth, self.store.header-title-height),
+              [],
+              cetz.canvas({
+                import cetz.draw: *
+                rect(
+                  (0, 0),
+                  (size.width - margin_right - margin_left, header_depth),
+                  fill: white,
+                  stroke: none,
+                  // stroke: 1pt + self.colors.primary + bottom,
+                  name: "background",
+                )
+                line(
+                  (to: "background.south-west", rel: (0em, 0em)),
+                  (to: "background.south-east", rel: (0em, 0em)),
+                  stroke: 1pt + black,
+                )
+                content((to: "background.east", rel: (0em, 0em)), anchor: "east", block({
+                  image("assets/tugraz-logo.pdf", width: 30mm)
+                }))
+                content((to: "background.west", rel: (0em, 0em)), anchor: "west", block({
+                  set text(size: 0.9em, fill: black, weight: "extrabold")
+                  if self.at("enable-nav") == false {} else {
+                    nav(normal_color: gray, current_color: self.colors.primary)
+                  }
+                  // components.custom-progressive-outline(
+                  //   level: 1,
+                  // )
+                }))
+              }),
+              [
 
-        ],
-        cetz.canvas({
-          import cetz.draw: *
-          rect(
-            (0, 0),
-            (page_no_block_size, page_no_block_size),
-            fill: self.colors.primary,
-            // stroke: 1pt + self.colors.primary + bottom,
-            name: "page-no-bg",
-          )
-          content((to: "page-no-bg.center", rel: (0em, 0em)), anchor: "center", block({
-            set text(size: .8em, fill: self.colors.neutral-lightest)
-            utils.slide-counter.display()
-          }))
-        }),
-        grid(
-          columns: (1fr, auto),
-          align: (left + top, right + horizon),
-          block({
-            set text(size: self.store.header-title-size, fill: black, weight: "extrabold")
-            v(0.4em)
-            if self.store.title != none {
-              utils.call-or-display(self, self.store.title)
-            } else {
-              utils.display-current-heading(level: 2)
-            }
-          }),
-          // per-slide content for the right of the title, see header-aside()
-          context query(<ivc-header-aside>).filter(m => m.location().page() == here().page()).map(m => m.value).join(),
+              ],
+              cetz.canvas({
+                import cetz.draw: *
+                rect(
+                  (0, 0),
+                  (page_no_block_size, page_no_block_size),
+                  fill: self.colors.primary,
+                  // stroke: 1pt + self.colors.primary + bottom,
+                  name: "page-no-bg",
+                )
+                content((to: "page-no-bg.center", rel: (0em, 0em)), anchor: "center", block({
+                  set text(size: .8em, fill: self.colors.neutral-lightest)
+                  utils.slide-counter.display()
+                }))
+              }),
+              grid(
+                columns: (1fr, auto),
+                align: (left + top, right + horizon),
+                block({
+                  set text(size: self.store.header-title-size, fill: black, weight: "extrabold")
+                  v(0.4em)
+                  if self.store.title != none {
+                    utils.call-or-display(self, self.store.title)
+                  } else {
+                    utils.display-current-heading(level: 2)
+                  }
+                }),
+                // per-slide content for the right of the title, see header-aside()
+                context query(<ivc-header-aside>).filter(m => m.location().page() == here().page()).map(m => m.value).join(),
+              ),
+            )
+          },
         ),
       )
-    }))
-  }
-  let footer(self) = {
-    set align(bottom)
-    if self.at("enable-footer") == false {
-      return block()
     }
-    layout(size => block(fill: white, width: 100%, height: 100%, {
-      grid(
-        columns: (margin_left, size.width - margin_left - margin_right, margin_right),
-        rows: (footer_depth),
-        [],
-        cetz.canvas({
-          import cetz.draw: *
-          rect(
-            (0, 0),
-            (size.width - margin_right - margin_left, footer_depth),
-            fill: white,
-            stroke: none,
-            // stroke: 1pt + self.colors.primary + bottom,
-            name: "background",
-          )
-          line(
-            (to: "background.north-west", rel: (0em, 0em)),
-            (to: "background.north-east", rel: (0em, 0em)),
-            stroke: 1pt + black,
-          )
-          content((to: "background.north-east", rel: (0em, -0.2em)), anchor: "north-east", block({
-            // v(-0.5em)
-            image("assets/ivc-logo.pdf", width: 15mm, fit: "cover")
-          }))
-          content((to: "background.north-west", rel: (0em, -0.2em)), anchor: "north-west", block({
-            // v(-0.5em)
-            set text(size: 0.7em, fill: gray)
-            let footer-author = info.at("short-author", default: none)
-            if footer-author == none { footer-author = info.author }
-            let short-conf = info.at("short-conference", default: none)
-            if footer-author != none or short-conf != none {
-              block({
-                if footer-author != none { footer-author }
-                if footer-author != none and short-conf != none [, ]
-                if short-conf != none { short-conf }
-              })
-            }
-            // components.custom-progressive-outline(
-            //   level: 1,
-            // )
-          }))
-        }),
-        [
+    let footer(self) = {
+      set align(bottom)
+      if self.at("enable-footer") == false {
+        return block()
+      }
+      layout(size => block(fill: white, width: 100%, height: 100%, {
+        grid(
+          columns: (margin_left, size.width - margin_left - margin_right, margin_right),
+          rows: (footer_depth),
+          [],
+          cetz.canvas({
+            import cetz.draw: *
+            rect(
+              (0, 0),
+              (size.width - margin_right - margin_left, footer_depth),
+              fill: white,
+              stroke: none,
+              // stroke: 1pt + self.colors.primary + bottom,
+              name: "background",
+            )
+            line(
+              (to: "background.north-west", rel: (0em, 0em)),
+              (to: "background.north-east", rel: (0em, 0em)),
+              stroke: 1pt + black,
+            )
+            content((to: "background.north-east", rel: (0em, -0.2em)), anchor: "north-east", block({
+              // v(-0.5em)
+              image("assets/ivc-logo.pdf", width: 15mm, fit: "cover")
+            }))
+            content((to: "background.north-west", rel: (0em, -0.2em)), anchor: "north-west", block({
+              // v(-0.5em)
+              set text(size: 0.7em, fill: gray)
+              let footer-author = info.at("short-author", default: none)
+              if footer-author == none { footer-author = info.author }
+              let short-conf = info.at("short-conference", default: none)
+              if footer-author != none or short-conf != none {
+                block({
+                  if footer-author != none { footer-author }
+                  if footer-author != none and short-conf != none [, ]
+                  if short-conf != none { short-conf }
+                })
+              }
+              // components.custom-progressive-outline(
+              //   level: 1,
+              // )
+            }))
+          }),
+          [
 
-        ],
-      )
-    }))
-  }
-  self = utils.merge-dicts(self, config-page(header: header, footer: footer))
-  touying-slide(self: self, ..args)
-})
+          ],
+        )
+      }))
+    }
+    self = utils.merge-dicts(self, config-page(header: header, footer: footer))
+    touying-slide(self: self, ..args)
+  },
+)
 
 #let new-section-slide(self: none, body) = touying-slide-wrapper(self => {
   let main-body = {

@@ -111,7 +111,10 @@
 
   let render-authors-and-logos() = {
     if header-logo-left != none {
-      box(align(left + horizon, if type(header-logo-left) == content { header-logo-left } else { image(header-logo-left, height: 3.5cm) }), width: 15%)
+      box(align(
+        left + horizon,
+        if type(header-logo-left) == content { header-logo-left } else { image(header-logo-left, height: 3.5cm) },
+      ), width: 15%)
       h(1fr)
     }
     box(width: 70%)[
@@ -132,7 +135,10 @@
     ]
     if header-logo-right != none {
       h(1fr)
-      box(align(right + horizon, if type(header-logo-right) == content { header-logo-right } else { image(header-logo-right, height: 3.5cm) }), width: 15%)
+      box(align(
+        right + horizon,
+        if type(header-logo-right) == content { header-logo-right } else { image(header-logo-right, height: 3.5cm) },
+      ), width: 15%)
     }
   }
 

@@ -30,19 +30,20 @@ As @eq:model shows, #lorem(30)
 == Data
 #lorem(80)
 
-#figure(
-  table(
-    columns: 3,
-    stroke: none,
-    table.hline(),
-    table.header[*Model*][*Parameters*][*Accuracy*],
-    table.hline(stroke: 0.5pt),
-    [xEEGNet], [168], [0.62],
-    [EEGNet], [3 k], [0.66],
-    table.hline(),
-  ),
-  caption: [Results on the test set.],
-) <tab:results>
+#figure(table(
+  columns: 3,
+  stroke: none,
+  table.hline(),
+  table.header[*Model*][*Parameters*][*Accuracy*],
+  table.hline(stroke: 0.5pt),
+  [xEEGNet],
+  [168],
+  [0.62],
+  [EEGNet],
+  [3 k],
+  [0.66],
+  table.hline(),
+), caption: [Results on the test set.]) <tab:results>
 
 === Preprocessing
 #lorem(50)
