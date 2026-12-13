@@ -214,7 +214,7 @@
 }
 
 // #render-references(path("a.bib"), path("b.bib")); packages cannot open plain strings. Named args: see bibliography
-#let render-references(..args) = bibliography(args.pos(), style: "ieee", ..args.named())
+#let render-references(..args) = bibliography(args.pos(), style: "ieee-comp.csl", ..args.named())
 
 // ---------------------------------------------------------------------------
 // Headings
